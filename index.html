@@ -1,207 +1,863 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Malla Interactiva Ingeniería Aeroespacial - UNLP</title>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malla Curricular - Ingeniería Aeroespacial UNLP</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #f5f6fa;
+    --white: #ffffff;
+    --text: #303747;
+    --muted: #8992a3;
+    --border: #e8eaf0;
+    --primary: #7887c5;
+    --approved: #a4cdb9;
+    --approved-dark: #3c7960;
+    --locked: #eef0f4;
+    --shadow: 0 4px 15px rgba(40,50,80,.06);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 35px 25px;
+}
+
+header {
+    max-width: 1600px;
+    margin: auto;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 7px;
+    letter-spacing: -.8px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.top-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.progress-card {
+    background: white;
+    padding: 20px 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    flex: 1;
+    min-width: 250px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#percentage {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.progress-bar {
+    height: 9px;
+    background: #edf0f5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #9cb8db, #9dcdb8);
+    border-radius: 20px;
+    transition: width .35s ease;
+}
+
+#progress-count {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.reset-btn {
+    border: none;
+    background: #fff0f0;
+    color: #c47777;
+    padding: 12px 18px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.reset-btn:hover {
+    background: #fbdede;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 22px;
+    font-size: 12px;
+    color: #697386;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 4px;
+}
+
+.board-container {
+    max-width: 1600px;
+    margin: auto;
+    overflow-x: auto;
+    padding: 5px 2px 25px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(220px, 1fr));
+    gap: 15px;
+    min-width: 1170px;
+    align-items: start;
+}
+
+.year-column {
+    background: #edf0f6;
+    border-radius: 17px;
+    padding: 12px;
+    min-height: 300px;
+}
+
+.year-header {
+    padding: 13px 10px 17px;
+    text-align: center;
+    border-bottom: 1px solid #dfe3ec;
+    margin-bottom: 12px;
+}
+
+.year-header h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.year-header span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.subject-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.subject {
+    position: relative;
+    width: 100%;
+    text-align: left;
+    border: 1px solid #e9ebf1;
+    border-radius: 11px;
+    background: white;
+    padding: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform .18s, box-shadow .18s, background .18s;
+    color: var(--text);
+}
+
+.subject:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 13px rgba(50,60,90,.10);
+    border-color: #b5c0e0;
+}
+
+.subject-name {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 7px;
+}
+
+.subject-code {
+    display: block;
+    font-size: 10px;
+    color: #969eac;
+    font-weight: 500;
+}
+
+.subject.approved {
+    background: #dcefe5;
+    border-color: #b7dac7;
+}
+
+.subject.approved .subject-name {
+    color: #39775c;
+}
+
+.subject.approved .subject-code {
+    color: #64927b;
+}
+
+.subject.approved::after {
+    content: "✓";
+    position: absolute;
+    right: 10px;
+    top: 9px;
+    color: #3c8966;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.subject.locked {
+    background: #f1f2f5;
+    border-color: #e7e9ee;
+    cursor: not-allowed;
+    opacity: .8;
+}
+
+.subject.locked .subject-name {
+    color: #a0a6b1;
+}
+
+.subject.locked .subject-code {
+    color: #b2b7c1;
+}
+
+.subject.locked::after {
+    content: "🔒";
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    font-size: 11px;
+}
+
+/* Tooltip de correlatividades */
+
+.subject.locked .tooltip {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    z-index: 20;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+    width: 210px;
+    padding: 11px;
+    background: #343b4d;
+    color: white;
+    font-size: 11px;
+    line-height: 1.5;
+    border-radius: 9px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+    transition: .2s;
+    pointer-events: none;
+    text-align: left;
+}
+
+.subject.locked:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.subject.locked .tooltip strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #d9e0ff;
+}
+
+.subject.locked .tooltip span {
+    display: block;
+}
+
+.footer {
+    text-align: center;
+    color: #a1a8b5;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+@media(max-width: 600px) {
     body {
-      font-family: 'Segoe UI', sans-serif;
-      background: #f0f4f8;
-      color: #333;
-      padding: 20px;
+        padding: 22px 12px;
     }
+
     h1 {
-      text-align: center;
-      margin-bottom: 10px;
+        font-size: 25px;
     }
-    #porcentaje {
-      text-align: center;
-      margin-bottom: 20px;
-      font-size: 1.1em;
-      color: #555;
-    }
-    .container {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 20px;
-    }
-    .year-column {
-      background: #fff;
-      padding: 10px;
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
-    .year-title {
-      font-weight: bold;
-      font-size: 1.2em;
-      margin-bottom: 10px;
-      text-align: center;
-    }
-    .subject {
-      padding: 8px;
-      margin: 5px 0;
-      border-radius: 8px;
-      background: #e0eafc;
-      cursor: pointer;
-      position: relative;
-      transition: background 0.3s;
-    }
-    .subject.locked {
-      background: #ccc;
-      cursor: not-allowed;
-    }
-    .subject:hover {
-      background: #c9daf8;
-    }
-    .subject.completed {
-      background: #b0eacd;
-      text-decoration: line-through;
-    }
-    .tooltip {
-      display: none;
-      position: absolute;
-      background: #333;
-      color: #fff;
-      padding: 5px;
-      border-radius: 4px;
-      font-size: 0.8em;
-      top: 100%;
-      left: 0;
-      z-index: 10;
-    }
-    .subject.locked:hover .tooltip {
-      display: block;
-    }
-  </style>
+}
+</style>
 </head>
+
 <body>
-  <h1>Malla Interactiva - Ingeniería Aeroespacial UNLP</h1>
-  <div id="porcentaje"></div>
-  <div class="container" id="malla"></div>
 
-  <script>
-    const materias = [
-      // Primer año
-      { codigo: "D1001", nombre: "Matemática para ingeniería", año: 1 },
-      { codigo: "F1301", nombre: "Matemática A", año: 1, requisitos: ["D1001"] },
-      { codigo: "M1602", nombre: "Gráfica para Ingeniería", año: 1 },
-      { codigo: "A11001", nombre: "Introducción a Ingeniería Aeroespacial", año: 1 },
-      { codigo: "F1302", nombre: "Matemática B", año: 1, requisitos: ["F1301"] },
-      { codigo: "F1303", nombre: "Física 1", año: 1, requisitos: ["F1301"] },
-      { codigo: "U1901", nombre: "Química para Ingeniería", año: 1 },
+<header>
 
-      // Segundo año
-      { codigo: "F1304", nombre: "Matemática C", año: 2, requisitos: ["F1302"] },
-      { codigo: "F1305", nombre: "Física 2", año: 2, requisitos: ["F1302", "F1303"] },
-      { codigo: "F1315", nombre: "Probabilidades y Estadísticas", año: 2, requisitos: ["F1302"] },
-      { codigo: "F1306", nombre: "Matemática D", año: 2, requisitos: ["F1304"] },
-      { codigo: "F1316", nombre: "Introducción a Programación y Análisis numérico", año: 2, requisitos: ["F1304"] },
-      { codigo: "C1151", nombre: "Estructuras 1", año: 2, requisitos: ["F1303"] },
-      { codigo: "M1603", nombre: "Materiales", año: 2, requisitos: ["U1901"] },
+    <h1>Ingeniería Aeroespacial 🚀</h1>
+    <p class="subtitle">
+        Universidad Nacional de La Plata · Malla curricular interactiva
+    </p>
 
-      // Tercer año
-      { codigo: "A1102", nombre: "Materiales Aeroespaciales", año: 3, requisitos: ["M1603"] },
-      { codigo: "A1006", nombre: "Ensayos no destructivos", año: 3, requisitos: ["M1603", "F1305"] },
-      { codigo: "M1604", nombre: "Termodinámica", año: 3, requisitos: ["F1302", "F1303", "U1901"] },
-      { codigo: "C1153", nombre: "Estructuras 2", año: 3, requisitos: ["C1151", "F1302", "M1603"] },
-      { codigo: "A1009", nombre: "Mecánica Racional", año: 3, requisitos: ["F1303", "F1304"] },
-      { codigo: "A1010", nombre: "Electrotecnia y Sistemas de aeronaves", año: 3, requisitos: ["F1304", "F1305"] },
-      { codigo: "A1011", nombre: "Mecánica de fluidos 1", año: 3, requisitos: ["F1306", "F1316", "M1604"] },
-      { codigo: "A1016", nombre: "Mecanismos y Sistemas de aeronaves", año: 3, requisitos: ["A1009", "C1153"] },
-      { codigo: "A1008", nombre: "Estructuras 3", año: 3, requisitos: ["C1153", "F1316"] },
-      { codigo: "ACAE1", nombre: "AFC 1", año: 3, requisitos: ["10"] },
+    <div class="top-info">
 
-      // Cuarto año
-      { codigo: "A1013", nombre: "Estructuras 4", año: 4, requisitos: ["A1102", "A1008"] },
-      { codigo: "A1015", nombre: "Mecánica de fluidos 2", año: 4, requisitos: ["A1011", "F1315"] },
-      { codigo: "A1012", nombre: "Sistemas dinámicos", año: 4, requisitos: ["F1305", "F1315", "A1009", "A1008"] },
-      { codigo: "P1752", nombre: "Economía para Ingeniería y Organización Industrial", año: 4, requisitos: ["15"] },
-      { codigo: "S0001", nombre: "ELECTIVA HUMANÍSTICA", año: 4, requisitos: ["15"] },
-      { codigo: "ACAE2", nombre: "AFC 2", año: 4, requisitos: ["ACAE1"] },
-      { codigo: "A1017", nombre: "Motores a Reacción", año: 4, requisitos: ["A1015"] },
-      { codigo: "A1018", nombre: "Aerodinámica y Mecánica de vuelo 1", año: 4, requisitos: ["A1009", "A1015"] },
-      { codigo: "A1019", nombre: "Procesos de fabricación", año: 4, requisitos: ["A1102", "M1603"] },
-      { codigo: "A1014", nombre: "Estructuras 5", año: 4, requisitos: ["A1013", "A1102"] },
-      { codigo: "P1759", nombre: "Ingeniería Legal y Ejercicio Profesional", año: 4, requisitos: ["20"] },
-      { codigo: "ACAE3", nombre: "AFC 3", año: 4, requisitos: ["ACAE2"] },
+        <div class="progress-card">
 
-      // Quinto año
-      { codigo: "A1020", nombre: "Motores Alternativos", año: 5, requisitos: ["A1012", "A1016", "M1604", "M1603"] },
-      { codigo: "A1021", nombre: "Aerodinámica y Mecánica de vuelo 2", año: 5, requisitos: ["A1012", "A1018"] },
-      { codigo: "A1022", nombre: "Mediciones e Instrumentación de aeronaves", año: 5, requisitos: ["A1010", "A1016", "A1017", "M1603"] },
-      { codigo: "A1028", nombre: "Aeropuertos y Operaciones de vuelo", año: 5, requisitos: ["A1017", "A1018"] },
-      { codigo: "ACAE4", nombre: "AFC 4", año: 5, requisitos: ["ACAE3", "M0001"] },
-      { codigo: "A1023", nombre: "Control y Guiado", año: 5, requisitos: ["A1021", "A1022"] },
-      { codigo: "A1024", nombre: "Talleres y Mantenimiento Aeronáutico", año: 5, requisitos: ["30"] },
-      { codigo: "A1026", nombre: "Sistemas y Equipos de aeronaves", año: 5, requisitos: ["A1022"] },
-      { codigo: "OPTATIVA", nombre: "OPTATIVA", año: 5, requisitos: ["30"] },
-      { codigo: "ACAE5", nombre: "AFC 5", año: 5, requisitos: ["ACAE4", "M0001"] },
-      { codigo: "A1034", nombre: "Práctica profesional supervisada", año: 5, requisitos: ["30"] },
-      { codigo: "M0001", nombre: "Inglés", año: 5 },
-    ];
+            <div class="progress-header">
+                <span>Progreso de la carrera</span>
+                <span id="percentage">0%</span>
+            </div>
 
-    const aprobadas = new Set(JSON.parse(localStorage.getItem("materias_aprobadas")) || []);
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
 
-    function checkRequisitos(m) {
-      if (!m.requisitos) return true;
-      if (m.requisitos.length === 1 && !isNaN(m.requisitos[0])) {
-        return aprobadas.size >= parseInt(m.requisitos[0]);
-      }
-      return m.requisitos.every(r => aprobadas.has(r));
+            <p id="progress-count">0 de 52 materias aprobadas</p>
+
+        </div>
+
+        <button class="reset-btn" onclick="resetProgress()">
+            ↻ Reiniciar progreso
+        </button>
+
+    </div>
+
+    <div class="legend">
+
+        <div class="legend-item">
+            <span class="legend-dot" style="background:#dcefe5"></span>
+            Aprobada
+        </div>
+
+        <div class="legend-item">
+            <span class="legend-dot" style="background:white;border:1px solid #ddd"></span>
+            Disponible
+        </div>
+
+        <div class="legend-item">
+            <span class="legend-dot" style="background:#f1f2f5"></span>
+            Bloqueada
+        </div>
+
+    </div>
+
+</header>
+
+<main class="board-container">
+    <div class="board" id="board"></div>
+</main>
+
+<div class="footer">
+    Ingeniería Aeroespacial · UNLP · Seguimiento académico personal
+</div>
+
+<script>
+
+// ==========================================
+// 1. DATOS DE LA MALLA CURRICULAR
+// ==========================================
+
+// Cada materia tiene:
+// name: nombre de la materia
+// code: código
+// req: correlatividades necesarias
+// count: cantidad mínima de materias aprobadas
+
+const curriculum = [
+
+{
+year: "Primer año",
+subjects: [
+
+{name:"Matemática para ingeniería",code:"D1001",req:[]},
+
+{name:"Matemática A",code:"F1301",req:["D1001"]},
+
+{name:"Gráfica para Ingeniería",code:"M1602",req:[]},
+
+{name:"Introducción a Ingeniería Aeroespacial",code:"A11001",req:[]},
+
+{name:"Matemática B",code:"F1302",req:["F1301"]},
+
+{name:"Física 1",code:"F1303",req:["F1301"]},
+
+{name:"Química para Ingeniería",code:"U1901",req:[]}
+
+]},
+
+{
+year: "Segundo año",
+subjects: [
+
+{name:"Matemática C",code:"F1304",req:["F1302"]},
+
+{name:"Física 2",code:"F1305",req:["F1302","F1303"]},
+
+{name:"Probabilidades y Estadísticas",code:"F1315",req:["F1302"]},
+
+{name:"Matemática D",code:"F1306",req:["F1304"]},
+
+{name:"Introducción a Programación y Análisis numérico",code:"F1316",req:["F1304"]},
+
+{name:"Estructuras 1",code:"C1151",req:["F1303"]},
+
+{name:"Materiales",code:"M1603",req:["U1901"]}
+
+]},
+
+{
+year: "Tercer año",
+subjects: [
+
+{name:"Materiales Aeroespaciales",code:"A1102",req:["M1603"]},
+
+{name:"Ensayos no destructivos",code:"A1006",req:["M1603","F1305"]},
+
+{name:"Termodinámica",code:"M1604",req:["F1302","F1303","U1901"]},
+
+{name:"Estructuras 2",code:"C1153",req:["C1151","F1302","M1603"]},
+
+{name:"Mecánica Racional",code:"A1009",req:["F1303","F1304"]},
+
+{name:"Electrotecnia y Sistemas de aeronaves",code:"A1010",req:["F1304","F1305"]},
+
+{name:"Mecánica de fluidos 1",code:"A1011",req:["F1306","F1316","M1604"]},
+
+{name:"Mecanismos y Sistemas de aeronaves",code:"A1016",req:["A1009","C1153"]},
+
+{name:"Estructuras 3",code:"A1008",req:["C1153","F1316"]},
+
+{name:"AFC 1",code:"ACAE1",count:10}
+
+]},
+
+{
+year: "Cuarto año",
+subjects: [
+
+{name:"Estructuras 4",code:"A1013",req:["A1102","A1008"]},
+
+{name:"Mecánica de fluidos 2",code:"A1015",req:["A1011","F1315"]},
+
+{name:"Sistemas dinámicos",code:"A1012",req:["F1305","F1315","A1009","A1008"]},
+
+{name:"Economía para Ingeniería y Organización Industrial",code:"P1752",count:15},
+
+{name:"ELECTIVA HUMANÍSTICA",code:"S0001-0014",count:15},
+
+{name:"AFC 2",code:"ACAE2",req:["ACAE1"]},
+
+{name:"Motores a Reacción",code:"A1017",req:["A1015"]},
+
+{name:"Aerodinámica y Mecánica de vuelo 1",code:"A1018",req:["A1009","A1015"]},
+
+{name:"Procesos de fabricación",code:"A1019",req:["A1102","M1603"]},
+
+{name:"Estructuras 5",code:"A1014",req:["A1013","A1102"]},
+
+{name:"Ingeniería Legal y Ejercicio Profesional",code:"P1759",count:20},
+
+{name:"AFC 3",code:"ACAE3",req:["ACAE2"]}
+
+]},
+
+{
+year: "Quinto año",
+subjects: [
+
+{name:"Motores Alternativos",code:"A1020",req:["A1012","A1016","M1604","M1603"]},
+
+{name:"Aerodinámica y Mecánica de vuelo 2",code:"A1021",req:["A1012","A1018"]},
+
+{name:"Mediciones e Instrumentación de aeronaves",code:"A1022",req:["A1010","A1016","A1017","M1603"]},
+
+{name:"Aeropuertos y Operaciones de vuelo",code:"A1028",req:["A1017","A1018"]},
+
+{name:"AFC 4",code:"ACAE4",req:["ACAE3","M0001"]},
+
+{name:"Control y Guiado",code:"A1023",req:["A1021","A1022"]},
+
+{name:"Talleres y Mantenimiento Aeronáutico",code:"A1024",count:30},
+
+{name:"Sistemas y Equipos de aeronaves",code:"A1026",req:["A1022"]},
+
+{name:"OPTATIVA",code:"OPTATIVA",count:30},
+
+{name:"AFC 5",code:"ACAE5",req:["ACAE4","M0001"]},
+
+{name:"Práctica profesional supervisada",code:"A1034",count:30},
+
+{name:"Inglés",code:"M0001",req:[]}
+
+]}
+
+];
+
+// ==========================================
+// 2. CONFIGURACIÓN Y ALMACENAMIENTO
+// ==========================================
+
+const STORAGE_KEY = "mallaAeroespacialUNLP_v1";
+
+let approved = [];
+
+try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+    if (Array.isArray(saved)) {
+        approved = saved;
+    }
+} catch(error) {
+    approved = [];
+}
+
+const allSubjects = curriculum.flatMap(year => year.subjects);
+
+const totalSubjects = allSubjects.length;
+
+// ==========================================
+// 3. COMPROBAR CORRELATIVIDADES
+// ==========================================
+
+function isUnlocked(subject) {
+
+    // Requisitos por código
+    const requirementsMet = (subject.req || []).every(code =>
+        approved.includes(code)
+    );
+
+    // Requisito por cantidad de materias
+    const countMet = !subject.count ||
+        approved.length >= subject.count;
+
+    return requirementsMet && countMet;
+}
+
+
+// Devuelve los requisitos que faltan
+
+function missingRequirements(subject) {
+
+    let missing = [];
+
+    (subject.req || []).forEach(code => {
+
+        if (!approved.includes(code)) {
+
+            const found = allSubjects.find(s => s.code === code);
+
+            missing.push(found ? found.name : code);
+
+        }
+
+    });
+
+    if (subject.count && approved.length < subject.count) {
+
+        const remaining = subject.count - approved.length;
+
+        missing.push(
+            `Necesitás ${subject.count} materias aprobadas. Te faltan ${remaining}.`
+        );
+
     }
 
-    function actualizarPorcentaje() {
-      const total = materias.length;
-      const completadas = materias.filter(m => aprobadas.has(m.codigo)).length;
-      const porcentaje = ((completadas / total) * 100).toFixed(1);
-      document.getElementById("porcentaje").textContent =
-        `Progreso: ${completadas} / ${total} materias aprobadas (${porcentaje}%)`;
-    }
+    return missing;
+}
 
-    function renderMalla() {
-      const container = document.getElementById("malla");
-      container.innerHTML = "";
 
-      for (let año = 1; año <= 5; año++) {
-        const col = document.createElement("div");
-        col.className = "year-column";
-        col.innerHTML = `<div class="year-title">${año}º año</div>`;
+// ==========================================
+// 4. DIBUJAR LA MALLA
+// ==========================================
 
-        materias.filter(m => m.año === año).forEach(m => {
-          const item = document.createElement("div");
-          item.className = "subject";
-          if (aprobadas.has(m.codigo)) item.classList.add("completed");
-          if (!checkRequisitos(m)) item.classList.add("locked");
+function renderBoard() {
 
-          item.innerHTML = `${m.nombre} (${m.codigo})`;
+    const board = document.getElementById("board");
 
-          if (item.classList.contains("locked")) {
-            const tooltip = document.createElement("div");
-            tooltip.className = "tooltip";
-            const faltan = (m.requisitos || []).filter(r => !aprobadas.has(r) && !r.match(/^\\d+$/));
-            tooltip.textContent = "Faltan: " + faltan.join(", ");
-            item.appendChild(tooltip);
-          }
+    board.innerHTML = "";
 
-          item.onclick = () => {
-            if (item.classList.contains("locked")) return;
-            if (aprobadas.has(m.codigo)) aprobadas.delete(m.codigo);
-            else aprobadas.add(m.codigo);
-            localStorage.setItem("materias_aprobadas", JSON.stringify([...aprobadas]));
-            renderMalla();
-            actualizarPorcentaje();
-          };
+    curriculum.forEach(year => {
 
-          col.appendChild(item);
+        const column = document.createElement("section");
+
+        column.className = "year-column";
+
+        const header = document.createElement("div");
+
+        header.className = "year-header";
+
+        header.innerHTML = `
+            <h2>${year.year}</h2>
+            <span>${year.subjects.filter(s =>
+                approved.includes(s.code)
+            ).length} / ${year.subjects.length} materias aprobadas</span>
+        `;
+
+        column.appendChild(header);
+
+        const list = document.createElement("div");
+
+        list.className = "subject-list";
+
+        year.subjects.forEach(subject => {
+
+            const button = document.createElement("button");
+
+            button.className = "subject";
+
+            const isApproved = approved.includes(subject.code);
+
+            const unlocked = isUnlocked(subject);
+
+            if (isApproved) {
+
+                button.classList.add("approved");
+
+            } else if (!unlocked) {
+
+                button.classList.add("locked");
+
+                button.disabled = true;
+
+                const missing = missingRequirements(subject);
+
+                const tooltip = document.createElement("div");
+
+                tooltip.className = "tooltip";
+
+                const title = document.createElement("strong");
+
+                title.textContent = "Requisitos pendientes:";
+
+                tooltip.appendChild(title);
+
+                missing.forEach(item => {
+
+                    const line = document.createElement("span");
+
+                    line.textContent = "• " + item;
+
+                    tooltip.appendChild(line);
+
+                });
+
+                button.appendChild(tooltip);
+
+                button.title = "Faltan: " + missing.join(", ");
+
+            }
+
+            const name = document.createElement("span");
+
+            name.className = "subject-name";
+
+            name.textContent = subject.name;
+
+            const code = document.createElement("span");
+
+            code.className = "subject-code";
+
+            code.textContent = subject.code;
+
+            button.appendChild(name);
+
+            button.appendChild(code);
+
+            if (unlocked || isApproved) {
+
+                button.addEventListener("click", () => {
+
+                    toggleSubject(subject.code);
+
+                });
+
+            }
+
+            list.appendChild(button);
+
         });
 
-        container.appendChild(col);
-      }
+        column.appendChild(list);
+
+        board.appendChild(column);
+
+    });
+
+    updateProgress();
+
+}
+
+
+// ==========================================
+// 5. MARCAR Y DESMARCAR MATERIAS
+// ==========================================
+
+function toggleSubject(code) {
+
+    if (approved.includes(code)) {
+
+        // Desaprobar materia y sus dependientes
+
+        const toRemove = new Set([code]);
+
+        let changed = true;
+
+        while (changed) {
+
+            changed = false;
+
+            allSubjects.forEach(subject => {
+
+                if (toRemove.has(subject.code)) return;
+
+                const dependsOnRemoved = (subject.req || []).some(req =>
+                    toRemove.has(req)
+                );
+
+                if (dependsOnRemoved) {
+
+                    toRemove.add(subject.code);
+
+                    changed = true;
+
+                }
+
+            });
+
+        }
+
+        // Eliminar todas las materias dependientes
+
+        approved = approved.filter(item =>
+            !toRemove.has(item)
+        );
+
+    } else {
+
+        const subject = allSubjects.find(s => s.code === code);
+
+        if (!subject || !isUnlocked(subject)) return;
+
+        approved.push(code);
+
     }
 
-    renderMalla();
-    actualizarPorcentaje();
-  </script>
+    saveProgress();
+
+    renderBoard();
+
+}
+
+
+// ==========================================
+// 6. GUARDAR PROGRESO
+// ==========================================
+
+function saveProgress() {
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(approved)
+    );
+
+}
+
+
+// ==========================================
+// 7. ACTUALIZAR PORCENTAJE
+// ==========================================
+
+function updateProgress() {
+
+    const completed = approved.length;
+
+    const percentage = Math.round(
+        (completed / totalSubjects) * 100
+    );
+
+    document.getElementById("percentage")
+        .textContent = percentage + "%";
+
+    document.getElementById("progress-fill")
+        .style.width = percentage + "%";
+
+    document.getElementById("progress-count")
+        .textContent =
+        `${completed} de ${totalSubjects} materias aprobadas`;
+
+}
+
+
+// ==========================================
+// 8. REINICIAR PROGRESO
+// ==========================================
+
+function resetProgress() {
+
+    const confirmReset = confirm(
+        "¿Estás segura de que querés borrar todo tu progreso académico?"
+    );
+
+    if (!confirmReset) return;
+
+    approved = [];
+
+    saveProgress();
+
+    renderBoard();
+
+}
+
+
+// ==========================================
+// 9. INICIAR APLICACIÓN
+// ==========================================
+
+renderBoard();
+
+</script>
+
 </body>
 </html>
